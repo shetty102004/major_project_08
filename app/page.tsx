@@ -3,6 +3,7 @@ import { LandingHero } from '@/components/landing/landing-hero'
 import {
   AboutSection,
   FeaturesSection,
+  UpcomingFeaturesSection,
   StatsSection,
   StoriesSection,
   NewsSection,
@@ -19,6 +20,7 @@ export default function HomePage() {
         <LandingHero />
         <AboutSection />
         <FeaturesSection />
+        <UpcomingFeaturesSection />
         <StatsSection />
         <StoriesSection />
         <NewsSection />
