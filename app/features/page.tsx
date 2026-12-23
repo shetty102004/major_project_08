@@ -115,14 +115,6 @@ const categories = [
         capabilities: ['Settlement tracking', 'Payment history', 'Deduction transparency'],
         icon: Wallet,
       },
-      {
-        title: 'Reports',
-        category: 'Payments & digital records',
-        overview: 'Turn operational records into useful reports.',
-        details: 'Role-specific reports summarize stored collection, payment and service information to support day-to-day review and planning.',
-        capabilities: ['Operational summaries', 'Downloadable report workflows', 'Role-based data views'],
-        icon: FileBarChart,
-      },
     ],
   },
   {
@@ -136,14 +128,6 @@ const categories = [
         details: 'Livestock tools keep animal profiles and care events organized. The assistant and alerts are informational aids and do not replace a qualified veterinarian’s diagnosis.',
         capabilities: ['Animal profiles and history', 'Reproduction and care tracking', 'Health reminders and guidance'],
         icon: HeartPulse,
-      },
-      {
-        title: 'Appointment Management',
-        category: 'Livestock care & insurance',
-        overview: 'Coordinate veterinary appointments and follow-ups.',
-        details: 'Appointment records help farmers and service teams organize visits, keep the reason for a visit visible and follow up on care needs.',
-        capabilities: ['Appointment scheduling', 'Visit and follow-up records', 'Farmer-service coordination'],
-        icon: CalendarClock,
       },
       {
         title: 'Vaccination Records',
@@ -257,8 +241,24 @@ const categories = [
   },
   {
     title: 'On the roadmap',
-    intro: 'Planned enhancements that extend the platform over time.',
+    intro: 'Planned enhancements that extend the platform over time. These are not available yet.',
     features: [
+      {
+        title: 'Appointment Management',
+        category: 'On the roadmap',
+        overview: 'Book and track veterinary visits and follow-ups.',
+        details: 'A planned module for farmers to request veterinary appointments for their animals, see confirmed visit times and keep follow-up care in view. It is not available yet: no appointments can currently be booked, rescheduled or confirmed.',
+        capabilities: ['Planned appointment requests', 'Planned visit and follow-up tracking', 'Future enhancement'],
+        icon: CalendarClock,
+      },
+      {
+        title: 'Reports',
+        category: 'On the roadmap',
+        overview: 'Downloadable summaries of collections, payments and services.',
+        details: 'A planned reporting module that will turn stored collection, payment and service records into period summaries that can be downloaded. It is not available yet: no reports are currently generated or offered for download.',
+        capabilities: ['Planned period summaries', 'Planned report downloads', 'Future enhancement'],
+        icon: FileBarChart,
+      },
       {
         title: 'Blockchain milk traceability',
         category: 'On the roadmap',
@@ -336,7 +336,9 @@ export default function FeaturesPage() {
                       <span className="grid size-11 place-items-center rounded-xl bg-secondary text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                         <feature.icon className="size-5" aria-hidden="true" />
                       </span>
-                      <ArrowUpRight className="mt-1 size-4 text-muted-foreground transition-colors group-hover:text-primary" aria-hidden="true" />
+                      {feature.category === 'On the roadmap'
+                        ? <Badge variant="secondary">Coming soon</Badge>
+                        : <ArrowUpRight className="mt-1 size-4 text-muted-foreground transition-colors group-hover:text-primary" aria-hidden="true" />}
                     </span>
                     <span className="mt-4 text-base font-semibold text-foreground">{feature.title}</span>
                     <span className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{feature.overview}</span>

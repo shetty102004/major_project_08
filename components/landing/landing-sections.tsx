@@ -4,7 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import {
   ArrowRight, Droplets, Wallet, ShieldCheck, Landmark, Bot, QrCode, LineChart,
-  LayoutGrid, Users, Leaf, Clock, Newspaper,
+  LayoutGrid, Users, Leaf, Clock, Newspaper, CalendarClock, FileBarChart,
 } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -14,7 +14,7 @@ import { Badge } from '@/components/ui/badge'
 const benefits = [
   { icon: Clock, title: 'Real-time transparency', desc: 'Every litre, test and payment is recorded instantly and visible end-to-end.' },
   { icon: Wallet, title: 'Faster, fairer payments', desc: 'Automated fat/SNF-based pricing settles farmer dues within the cycle.' },
-  { icon: Leaf, title: 'Healthier livestock', desc: 'Digital animal records, AI advisories and vet scheduling in one place.' },
+  { icon: Leaf, title: 'Healthier livestock', desc: 'Digital animal records and AI advisories in one place.' },
   { icon: ShieldCheck, title: 'Government-grade trust', desc: 'Role-based access, audit trails and encrypted data across every district.' },
 ]
 
@@ -105,6 +105,46 @@ export function FeaturesSection() {
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
           </span>
         </Link>
+      </div>
+    </section>
+  )
+}
+
+/* -------------------------- Upcoming Features -------------------------- */
+
+const upcomingFeatures = [
+  { icon: CalendarClock, title: 'Appointment Management', status: 'Coming soon', desc: 'Request veterinary visits for your animals, see confirmed visit times and keep follow-up care in view.' },
+  { icon: FileBarChart, title: 'Reports', status: 'Planned', desc: 'Downloadable period summaries of milk collections, payments and services for farmers and societies.' },
+]
+
+export function UpcomingFeaturesSection() {
+  return (
+    <section id="upcoming-features" aria-labelledby="upcoming-features-heading" className="border-t border-border/60 bg-card/40">
+      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <Badge variant="outline" className="mb-4">Upcoming features</Badge>
+          <h2 id="upcoming-features-heading" className="text-balance text-3xl font-bold tracking-tight sm:text-4xl">
+            On the roadmap
+          </h2>
+          <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
+            These modules are in development and are not available in the platform yet.
+          </p>
+        </div>
+
+        <ul className="mx-auto mt-14 grid max-w-4xl gap-4 sm:grid-cols-2">
+          {upcomingFeatures.map((f) => (
+            <li key={f.title} className="flex flex-col rounded-2xl border border-dashed border-border bg-card p-5">
+              <div className="flex items-start justify-between gap-4">
+                <div className="grid size-11 place-items-center rounded-xl bg-secondary text-primary">
+                  <f.icon className="size-5" aria-hidden="true" />
+                </div>
+                <Badge variant="secondary">{f.status}</Badge>
+              </div>
+              <h3 className="mt-4 font-semibold">{f.title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{f.desc}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )
